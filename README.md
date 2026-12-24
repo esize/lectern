@@ -47,36 +47,27 @@ The repo is a pnpm workspace:
 - `packages/converter` holds the conversion, tokenising and diagnostics code. It has no React or DOM dependencies.
 - `apps/web` is the Vite, React and Tailwind app.
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-The app is a static site, so Pages only needs to build it and serve the output.
+The app is a static site, served as a Cloudflare Worker with static assets. `wrangler.jsonc` at the repo root tells Wrangler to upload `apps/web/dist`.
 
-1. In the Cloudflare dashboard, go to **Workers & Pages**, choose **Create**, then **Pages**, then **Connect to Git**, and select this repository.
-2. Set the build configuration:
+1. In the Cloudflare dashboard, go to **Workers & Pages**, choose **Create**, then **Import a repository**, and select this repository.
+2. Name the project `lectern`, matching `name` in `wrangler.jsonc`, and set the build configuration:
 
    | Setting | Value |
    | --- | --- |
-   | Production branch | `main` |
-   | Framework preset | None |
    | Build command | `pnpm --filter @lectern/web build` |
-   | Build output directory | `apps/web/dist` |
+   | Deploy command | `npx wrangler deploy` |
    | Root directory | (leave empty) |
 
-3. Add these environment variables, for both Production and Preview, so the build uses the same tool versions as the lockfile:
-
-   | Variable | Value |
-   | --- | --- |
-   | `NODE_VERSION` | `24` |
-   | `PNPM_VERSION` | `11.1.2` |
-
-4. Save and deploy. Every push to `main` then deploys to production, and other branches get preview URLs.
-5. To use the domain, open the project's **Custom domains** tab, choose **Set up a custom domain** and enter `lectern.site`. If the domain's DNS is already on Cloudflare the record is created for you; otherwise add the CNAME it shows. Repeat for `www.lectern.site` if you want it, and redirect it to the apex with a redirect rule.
+3. Save and deploy. Every push to `main` then deploys to production.
+4. To use the domain, open the Worker's **Settings**, then **Domains & Routes**, choose **Add**, then **Custom domain**, and enter `lectern.site`. The domain's DNS must be on Cloudflare; the record is created for you.
 
 To deploy from your machine instead of from Git:
 
 ```sh
 pnpm --filter @lectern/web build
-pnpm dlx wrangler pages deploy apps/web/dist --project-name lectern
+pnpm dlx wrangler deploy
 ```
 
 ## Credits
