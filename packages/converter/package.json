@@ -1,0 +1,18 @@
+{
+  "name": "@lectern/converter",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "minimessage-js": "^2.1.2"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
